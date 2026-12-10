@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add User</title>
+</head>
+<body>
+
+    <h2>Add New User</h2>
+
+    {% if msg %}
+        <p style="color: green;"><strong>{{ msg }}</strong></p>
+    {% endif %}
+
+    <!-- Make sure the action URL matches the path name in your urls.py -->
+    <form action="{% url 'users' %}" method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="uname">Username:</label><br>
+            <input type="text" id="uname" name="uname" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="passwd">Password:</label><br>
+            <input type="password" id="passwd" name="passwd" required>
+        </div>
+        <br>
+
+        <div>
+            <label for="mobno">Mobile Number:</label><br>
+            <input type="tel" id="mobno" name="mobno" required>
+        </div>
+        <br>
+
+        <button type="submit">Add User</button>
+    </form>
+
+</body>
+</html>
